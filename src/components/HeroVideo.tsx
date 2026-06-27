@@ -207,6 +207,8 @@ export default function HeroVideo({ clips }: HeroVideoProps) {
         )}
       </div>
 
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-28 bg-gradient-to-b from-black/40 to-transparent" />
+
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-black/5" />
 
       <motion.div
@@ -240,7 +242,7 @@ export default function HeroVideo({ clips }: HeroVideoProps) {
           >
             <Link
               href="/experiences"
-              className="inline-flex min-h-12 items-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition hover:bg-white/85"
+              className="inline-flex min-h-12 items-center rounded-full bg-black/40 px-6 py-3 text-sm font-medium text-white shadow-lg ring-1 ring-white/25 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:bg-black/55 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
               Explore experiences
             </Link>
@@ -254,8 +256,10 @@ export default function HeroVideo({ clips }: HeroVideoProps) {
                     aria-label={`Show travel clip ${index + 1}`}
                     aria-pressed={isActive}
                     onClick={() => selectClip(index)}
-                    className={`h-3 rounded-full transition-all duration-300 ${
-                      isActive ? "w-12 bg-white" : "w-3 bg-white/45 hover:bg-white/70"
+                    className={`h-3 rounded-full ring-1 transition-all duration-300 ${
+                      isActive
+                        ? "w-12 bg-white ring-white/40"
+                        : "w-3 bg-white/50 ring-black/10 hover:bg-white/70"
                     }`}
                   />
                 );

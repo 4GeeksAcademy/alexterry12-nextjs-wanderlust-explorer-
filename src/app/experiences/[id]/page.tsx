@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import AutoVideo from "@/components/AutoVideo";
+import DocumentTitle from "@/components/DocumentTitle";
+import FavoriteButton from "@/components/FavoriteButton";
 import { getExperienceById } from "@/lib/experience-media";
 
 type ExperienceDetailPageProps = {
@@ -20,6 +22,7 @@ export default async function ExperienceDetailPage({ params }: ExperienceDetailP
 
   return (
     <main className="min-h-screen bg-[#f7f2ea] pb-16 text-black">
+      <DocumentTitle title={experience.title} />
       <div className="relative h-[48vh] min-h-[360px] w-full overflow-hidden">
         {experience.videoUrl ? (
           <AutoVideo
@@ -39,6 +42,12 @@ export default async function ExperienceDetailPage({ params }: ExperienceDetailP
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
+        <FavoriteButton
+          experienceId={experience.id}
+          title={experience.title}
+          className="absolute right-6 top-6 z-10 bg-black/40 sm:right-10 lg:right-12"
+          neutralColorClass="text-white"
+        />
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-6xl px-6 pb-10 text-white sm:px-10 lg:px-12">
           <p className="text-xs font-semibold uppercase tracking-[0.32em] text-white/70">
             {experience.category}

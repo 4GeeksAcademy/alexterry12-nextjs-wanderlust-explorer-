@@ -4,19 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import AutoVideo from "@/components/AutoVideo";
+import FavoriteButton from "@/components/FavoriteButton";
 import type { ExperienceWithMedia } from "@/lib/experience-media";
 
 type ExperienceCardProps = {
   experience: ExperienceWithMedia;
-  isFavorite?: boolean;
-  onToggleFavorite?: (experienceId: number) => void;
 };
 
-export default function ExperienceCard({
-  experience,
-  isFavorite = false,
-  onToggleFavorite,
-}: ExperienceCardProps) {
+export default function ExperienceCard({ experience }: ExperienceCardProps) {
   const [canHover, setCanHover] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
 
@@ -66,15 +61,11 @@ export default function ExperienceCard({
             />
           </div>
         ) : null}
-        <button
-          type="button"
-          aria-label={isFavorite ? `Remove ${experience.title} from favorites` : `Add ${experience.title} to favorites`}
-          aria-pressed={isFavorite}
-          onClick={() => onToggleFavorite?.(experience.id)}
-          className="absolute right-4 top-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-lg text-black shadow-sm backdrop-blur transition hover:scale-105"
-        >
-          {isFavorite ? "♥" : "♡"}
-        </button>
+        <FavoriteButton
+          experienceId={experience.id}
+          title={experience.title}
+          className="absolute right-4 top-4 z-20 bg-white/90"
+        />
       </div>
       <div className="space-y-4 p-5">
         <div className="flex items-start justify-between gap-4">

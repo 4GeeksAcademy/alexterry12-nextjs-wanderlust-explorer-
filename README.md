@@ -1,4 +1,36 @@
-# alexterry12-nextjs-wanderlust-explorer- 
+# Wanderlust Explorer — Interactive React & Next.js App
+
+A multi-page travel-experience explorer built with Next.js (App Router),
+TypeScript, and Tailwind CSS. Users can browse, search, and filter 100 curated
+travel experiences, view details, and save favorites — with a cinematic,
+video-driven home page and smooth, app-like motion throughout.
+
+## Tech Stack
+
+- **Next.js (App Router)** + **TypeScript**
+- **Tailwind CSS** for styling
+- **Framer Motion** for layout and entrance animations
+- URL-driven state for search and filters (shareable, pre-filled links)
+
+## Pages
+
+- `/` — Home: cinematic video hero with a CTA into the explorer
+- `/experiences` — Explorer: all 100 experience cards with search + filters (state reflected in the URL)
+- `/experiences/[id]` — Detail: full information for a single experience
+- `/favorites` — Favorites: experiences the user has saved
+- `/profile` — Profile: mock user profile with a saved-favorites count
+
+## Getting Started
+
+Install dependencies and run the development server:
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser to see the app.
+The page auto-updates as you edit files.
 
 ## Design References
 
